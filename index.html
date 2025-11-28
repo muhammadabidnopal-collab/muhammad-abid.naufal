@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abid Naufal - Frontend Developer</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="backgroundAudio" loop>
+        <source src="\\12.12.12.10\drive client\Drive_Ikhwan\Labkom Ikhwan_11\Downloads\ytmp3free.cc_justin-bieber-favorite-girl-lyrics-youtubemp3free.org.mp3" type="audio/mp3">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <button id="audioToggle" class="audio-control-btn" aria-label="Toggle Background Music">
+        <i class="fa-solid fa-volume-off"></i>
+    </button>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Abid <span class="dot">.</span></div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="menu-backdrop" id="menu-backdrop"></div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn-hire">Hire Me</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <p class="subtitle">Frontend Developer</p>
+                <h1 class="hero-title">Hallo, saya <br>
+                <span class="gradient-text">Abid <br>Naufal</span></h1> 
+                <p class="hero-description">
+                    Membangun antarmuka pengguna yang modern, responsif, dan intuitif. <br>
+                    Mengubah desain menjadi pengalaman digital yang mulus dan cepat. 
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-download"><span>DOWNLOAD CV</span>
+                        <i class="fa-solid fa-download"></i>
+                    </a>
+                    <div class="social-container">
+                        <a href="https://facebook.com/abidnaufal" target="_blank" class="social-icon" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    
+                        <a href="https://instagram.com/bidnaufal" target="_blank" class="social-icon" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    
+                        <a href="#" target="_blank" class="social-icon" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="profile-wrap">
+                    <svg class="profile-circle-svg" width="520" height="520" viewBox="0 0 520 520" >
+                        <circle id="profileCircle" cx="260" cy="260" r="260" fill="none" 
+                            stroke="currentColor" stroke-width="4" stroke-dasharray="60 260" 
+                            stroke-dashoffset="0"></circle>
+                    </svg>
+                    <img src="asset/PIXECT-20251114081942-removebg-preview.png" alt="Foto Profil Abid Naufal">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container stats-container"> 
+            <div class="stat-item">
+                <h2 class="stat-number" data-target="1">1+</h2> 
+                <p class="stat-label">Years of <br>Experience</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="stat-number" data-target="15">15+</h2>
+                <p class="stat-label">Projects <br>Completed</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="stat-number" data-target="8">8+</h2>
+                <p class="stat-label">Clients <br>Worldwide</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="stat-number" data-target="2">2</h2>
+                <p class="stat-label">Awards <br>Won</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // JS untuk Mobile Nav (Hamburger)
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            const backdrop = document.getElementById('menu-backdrop');
+
+            const toggleMenu = () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                backdrop.classList.toggle('active');
+                // Mengontrol body agar tidak scroll saat menu terbuka
+                document.body.classList.toggle('no-scroll');
+            };
+
+            if (hamburger && navMenu && backdrop) {
+                hamburger.addEventListener('click', toggleMenu);
+                backdrop.addEventListener('click', toggleMenu);
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', toggleMenu);
+                });
+            }
+
+            // Implementasi Animasi Lingkaran (Disimpan di sini)
+            const circle = document.getElementById('profileCircle');
+            const svg = document.querySelector('.profile-circle-svg');
+            let angle = 0;
+            let dashArray = [60, 260];
+            let strokeWidth = 4;
+            let isClockwise = true;
+            const rotationSpeed = 0.5; // Kecepatan rotasi dasar
+            const startTime = Date.now() * 0.001;
+
+            function animateCircle() {
+                const time = Date.now() * 0.001;
+                const elapsed = time - startTime;
+
+                // Simple rotation
+                if (isClockwise) {
+                    angle += rotationSpeed * 0.5;
+                } else {
+                    angle -= rotationSpeed * 0.5;
+                }
+                
+                // Simple Dash Variation over time
+                const sineWave = Math.sin(elapsed * 0.2) * 50;
+                const newDash = 60 + sineWave;
+                const newGap = 260 - sineWave;
+                
+                dashArray = [newDash, newGap];
+                
+                // Rotation reversal (ganti arah setiap 20 detik)
+                if (Math.floor(elapsed) % 20 === 0 && Math.floor(elapsed) !== 0) {
+                     isClockwise = !isClockwise;
+                }
+
+                circle.style.transform = `rotate(${angle}deg)`;
+                circle.style.strokeDasharray = dashArray.join(' ');
+                
+                requestAnimationFrame(animateCircle);
+            }
+            animateCircle();
+        });
+        // Tambahkan fungsi ini di dalam document.addEventListener('DOMContentLoaded', ... )
+    
+    // ===== AUDIO CONTROL =====
+    const audio = document.getElementById('backgroundAudio');
+    const audioToggleBtn = document.getElementById('audioToggle');
+    let isPlaying = false;
+
+    // Coba putar audio secara otomatis, jika gagal (aturan browser modern), 
+    // akan tetap terhenti dan menunggu interaksi pengguna.
+    audio.play().then(() => {
+        // Berhasil putar otomatis
+        isPlaying = true;
+        audioToggleBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+    }).catch(error => {
+        // Gagal/dilarang putar otomatis
+        isPlaying = false;
+        audioToggleBtn.innerHTML = '<i class="fa-solid fa-volume-off"></i>';
+    });
+
+
+    // Listener untuk Tombol
+    audioToggleBtn.addEventListener('click', () => {
+        if (isPlaying) {
+            audio.pause();
+            audioToggleBtn.innerHTML = '<i class="fa-solid fa-volume-off"></i>';
+        } else {
+            audio.play();
+            audioToggleBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+        }
+        isPlaying = !isPlaying;
+    });
+    </script>
+    <section id="layanan" class="section services">
+        <div class="container">
+            <h2 class="section-title">Layanan Saya</h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <h3>Frontend Development</h3>
+                    <p>Mengubah desain statis (Figma/Sketch) menjadi kode interaktif menggunakan teknologi modern seperti React, Next.js, atau Vue.js.</p>
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Responsive & Mobile First</h3>
+                    <p>Memastikan website berfungsi dan terlihat sempurna di berbagai ukuran layar, dari desktop hingga perangkat mobile.</p>
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Optimasi Performa Web</h3>
+                    <p>Mengoptimalkan kecepatan *loading* dan performa website untuk meningkatkan skor SEO dan pengalaman pengguna (UX).</p>
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Integrasi API</h3>
+                    <p>Menghubungkan antarmuka pengguna dengan layanan *backend* dan API pihak ketiga untuk fungsionalitas dinamis.</p>
+                    <i class="fa-solid fa-plug"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="resume" class="section resume">
+        <div class="container">
+            <h2 class="section-title">Resume & Keahlian</h2>
+            
+            <div class="resume-content">
+                <h3 class="subsection-title">Pengalaman Kerja</h3>
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <div class="date">2023 — Sekarang</div>
+                        <h3>Frontend Developer Specialist</h3>
+                        <p>Membangun dan memelihara aplikasi web skala besar. Fokus pada pengembangan komponen React/Next.js yang modular dan efisien.</p>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="date">2021 — 2023</div>
+                        <h3>Junior Web Designer & Developer</h3>
+                        <p>Bertanggung jawab atas desain UI/UX sederhana dan implementasi front-end menggunakan HTML, CSS, dan JavaScript dasar.</p>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="skills-section">
+                <h3 class="subsection-title">Keahlian Teknis (Skills)</h3>
+                <div class="skills-grid">
+                    <div class="skill-card reveal">HTML5 & CSS3</div>
+                    <div class="skill-card reveal">JavaScript (ES6+)</div>
+                    <div class="skill-card reveal">React.js</div>
+                    <div class="skill-card reveal">Next.js</div>
+                    <div class="skill-card reveal">Git & GitHub</div>
+                    <div class="skill-card reveal">Sass / Tailwind CSS</div>
+                    <div class="skill-card reveal">RESTful API</div>
+                    <div class="skill-card reveal">Figma</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="work" class="section portfolio">
+        <div class="container">
+            <h2 class="section-title">Portofolio Pilihan</h2>
+            <div class="portfolio-grid">
+                
+                <div class="portfolio-card reveal" data-title="E-Commerce X - React/Tailwind">
+                    <img src="asset/ecommerce.jpg" alt="Proyek E-Commerce Modern" />
+                    <div class="card-body">
+                        <strong>Proyek 1: E-Commerce Modern</strong>
+                        <p>Aplikasi E-commerce dengan fitur filter canggih dan checkout seamless. (React, Tailwind CSS)</p>
+                        <a href="#" class="view-project-btn">Lihat Proyek <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card reveal" data-title="Landing Page SaaS - Next.js">
+                    <img src="asset/saas.jpg" alt="Proyek Landing Page SaaS" />
+                    <div class="card-body">
+                        <strong>Proyek 2: Landing Page SaaS</strong>
+                        <p>Landing page berkinerja tinggi yang dioptimasi untuk SEO. (Next.js, Styled Components)</p>
+                        <a href="#" class="view-project-btn">Lihat Proyek <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card reveal" data-title="Dashboard Analitik - Vue.js">
+                    <img src="asset/dashboard.jpg" alt="Proyek Dashboard Analitik" />
+                    <div class="card-body">
+                        <strong>Proyek 3: Dashboard Analitik</strong>
+                        <p>Dashboard real-time untuk visualisasi data kompleks dan laporan. (Vue.js, Chart.js)</p>
+                        <a href="#" class="view-project-btn">Lihat Proyek <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">Mari Berkolaborasi!</h2>
+            <p class="contact-subtitle">Tertarik untuk memulai proyek? Kirimkan pesan atau hubungi saya langsung.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h4>Detail Kontak</h4>
+                    <p><i class="fa-solid fa-envelope"></i> abid.naufal@gmail.com</p>
+                    <p><i class="fa-solid fa-phone"></i> +62 812-3456-7890</p>
+                    <p><i class="fa-solid fa-location-dot"></i> banjarmasin, Indonesia</p>
+                </div>
+                
+                <form class="contact-form reveal">
+                    <h4>Kirim Pesan</h4>
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <input type="email" placeholder="Alamat Email" required>
+                    <textarea placeholder="Pesan Anda..." rows="4" required></textarea>
+                    <button type="submit" class="btn-primary">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 Abid Naufal. Dibuat dengan <i class="fa-solid fa-heart" style="color: red;"></i> dan Kode.</p>
+                <div class="socials">
+                    <a href="https://github.com/abidnaufal" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/abidnaufal" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/+6281234567890" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <button id="closeModal">Close</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</body>
+</html>
